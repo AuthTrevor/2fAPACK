@@ -57,10 +57,9 @@ async function refreshCode() {
       activeCounter = counter;
     }
     countdown.textContent = message("secondsRemaining", String(30 - Math.floor((now % 30_000) / 1000)));
-  } catch (error) {
+  } catch {
     clearSecret();
     status.textContent = message("generationError");
-    throw error;
   } finally {
     updatePending = false;
   }
@@ -77,7 +76,9 @@ form.addEventListener("submit", async (event) => {
     clearButton.disabled = false;
     status.textContent = message("localOnlyNotice");
     await refreshCode();
-    intervalId = setInterval(refreshCode, 1000);
+    if (secret) {
+      intervalId = setInterval(refreshCode, 1000);
+    }
   } catch (error) {
     clearSecret();
     status.textContent = message(error.message === "invalid-secret" ? "invalidSecret" : "generationError");
