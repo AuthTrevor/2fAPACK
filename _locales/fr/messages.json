@@ -3,12 +3,38 @@
     "message": "2fAPACK"
   },
   "extensionDescription": {
-    "message": "Base localisée pour un client MFA."
+    "message": "Générez localement des codes TOTP à six chiffres à partir d'un secret partagé."
   },
   "tagline": {
-    "message": "Un client MFA conçu pour fonctionner localement."
+    "message": "Générez un code d'authentification à six chiffres."
   },
-  "decryptionNotice": {
-    "message": "Cette base ne déchiffre pas encore les codes. Le format des données chiffrées et la gestion de la clé doivent être définis avant d'ajouter le déchiffrement."
+  "secretLabel": {
+    "message": "Secret TOTP Base32"
+  },
+  "generateButton": {
+    "message": "Générer le code"
+  },
+  "clearButton": {
+    "message": "Effacer"
+  },
+  "privacyNotice": {
+    "message": "Utilise la période TOTP standard de 30 secondes et SHA-1. Le secret n'est ni enregistré ni envoyé."
+  },
+  "localOnlyNotice": {
+    "message": "Généré sur cet appareil. Le secret reste en mémoire uniquement pendant l'ouverture de cette fenêtre."
+  },
+  "secondsRemaining": {
+    "message": "$1 secondes restantes",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSecret": {
+    "message": "Saisissez un secret Base32 valide."
+  },
+  "generationError": {
+    "message": "Impossible de générer un code. Veuillez réessayer."
   }
 }
