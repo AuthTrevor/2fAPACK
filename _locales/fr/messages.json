@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "2fAPACK"
+  },
+  "extensionDescription": {
+    "message": "Base localisée pour un client MFA."
+  },
+  "tagline": {
+    "message": "Un client MFA conçu pour fonctionner localement."
+  },
+  "decryptionNotice": {
+    "message": "Cette base ne déchiffre pas encore les codes. Le format des données chiffrées et la gestion de la clé doivent être définis avant d'ajouter le déchiffrement."
+  }
+}

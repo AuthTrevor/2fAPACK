@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "2fAPACK"
+  },
+  "extensionDescription": {
+    "message": "A localized MFA client starter."
+  },
+  "tagline": {
+    "message": "A local-first MFA client."
+  },
+  "decryptionNotice": {
+    "message": "This starter does not decrypt codes yet. The encrypted data format and key handling must be defined before adding decryption."
+  }
+}
