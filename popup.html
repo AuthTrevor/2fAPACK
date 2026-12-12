@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="extensionName"></h1>
+      <p class="tagline" data-i18n="tagline"></p>
+      <form id="totp-form">
+        <label for="secret" data-i18n="secretLabel"></label>
+        <input id="secret" name="secret" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <div class="actions">
+          <button type="submit" data-i18n="generateButton"></button>
+          <button id="clear-button" class="secondary" type="button" data-i18n="clearButton" disabled></button>
+        </div>
+      </form>
+      <section id="result" class="result" aria-live="polite" hidden>
+        <output id="code" class="code">------</output>
+        <p id="countdown" class="countdown"></p>
+      </section>
+      <p id="status" class="notice" role="status" data-i18n="privacyNotice"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "extensionName": {
+    "message": "2fAPACK"
+  },
+  "extensionDescription": {
+    "message": "Generate local six-digit TOTP codes from a shared secret."
+  },
+  "tagline": {
+    "message": "Generate a six-digit authenticator code."
+  },
+  "secretLabel": {
+    "message": "Base32 TOTP secret"
+  },
+  "generateButton": {
+    "message": "Generate code"
+  },
+  "clearButton": {
+    "message": "Clear"
+  },
+  "privacyNotice": {
+    "message": "Uses the standard 30-second TOTP period and SHA-1. The secret is not saved or sent anywhere."
+  },
+  "localOnlyNotice": {
+    "message": "Generated on this device. The secret is held only while this popup is open."
+  },
+  "secondsRemaining": {
+    "message": "$1 seconds remaining",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSecret": {
+    "message": "Enter a valid Base32 secret."
+  },
+  "generationError": {
+    "message": "Could not generate a code. Please try again."
+  }
+}
