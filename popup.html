@@ -8,20 +8,40 @@
     <script type="module" src="popup.js"></script>
   </head>
   <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">2F</span>
+        <span data-i18n="extensionName"></span>
+      </div>
+      <span class="topbar-label" data-i18n="topbarLabel"></span>
+    </header>
     <main>
-      <h1 data-i18n="extensionName"></h1>
-      <p class="tagline" data-i18n="tagline"></p>
-      <form id="totp-form">
-        <label for="secret" data-i18n="secretLabel"></label>
-        <input id="secret" name="secret" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-        <div class="actions">
-          <button type="submit" data-i18n="generateButton"></button>
-          <button id="clear-button" class="secondary" type="button" data-i18n="clearButton" disabled></button>
-        </div>
-      </form>
-      <section id="result" class="result" aria-live="polite" hidden>
-        <output id="code" class="code">------</output>
-        <p id="countdown" class="countdown"></p>
+      <div class="intro">
+        <span class="eyebrow" data-i18n="eyebrow"></span>
+        <h1 data-i18n="tagline"></h1>
+      </div>
+      <section class="generator" aria-labelledby="token-label">
+        <form id="totp-form" class="secret-panel">
+          <label for="secret" data-i18n="secretLabel"></label>
+          <p class="field-hint" data-i18n="secretHint"></p>
+          <textarea id="secret" name="secret" autocomplete="off" autocapitalize="characters" spellcheck="false" required></textarea>
+          <div class="actions">
+            <button type="submit" data-i18n="generateButton"></button>
+            <button id="clear-button" class="secondary" type="button" data-i18n="clearButton" disabled></button>
+          </div>
+        </form>
+        <section id="result" class="result-panel" aria-live="polite">
+          <div class="result-heading">
+            <span id="token-label" class="eyebrow" data-i18n="tokenLabel"></span>
+            <span id="timer-badge" class="timer-badge" hidden></span>
+          </div>
+          <output id="code" class="code">••• •••</output>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress" class="progress"></div>
+          </div>
+          <button id="copy-button" class="copy-button" type="button" data-i18n="copyCode" disabled></button>
+          <p id="countdown" class="countdown" data-i18n="resultHint"></p>
+        </section>
       </section>
       <p id="status" class="notice" role="status" data-i18n="privacyNotice"></p>
     </main>

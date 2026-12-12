@@ -14,11 +14,13 @@ document.title = message("extensionName");
 
 const form = document.querySelector("#totp-form");
 const secretInput = document.querySelector("#secret");
-const result = document.querySelector("#result");
 const codeOutput = document.querySelector("#code");
 const countdown = document.querySelector("#countdown");
+const timerBadge = document.querySelector("#timer-badge");
+const progress = document.querySelector("#progress");
 const status = document.querySelector("#status");
 const clearButton = document.querySelector("#clear-button");
+const copyButton = document.querySelector("#copy-button");
 let secret = null;
 let activeCounter = null;
 let intervalId = null;
@@ -30,9 +32,12 @@ function clearSecret() {
   }
   secret = null;
   activeCounter = null;
-  result.hidden = true;
-  codeOutput.textContent = "------";
+  codeOutput.textContent = "••• •••";
+  countdown.textContent = message("resultHint");
+  timerBadge.hidden = true;
+  progress.style.width = "0%";
   clearButton.disabled = true;
+  copyButton.disabled = true;
   if (intervalId !== null) {
     clearInterval(intervalId);
     intervalId = null;
@@ -53,10 +58,15 @@ async function refreshCode() {
       if (secret !== currentSecret) {
         return;
       }
-      codeOutput.textContent = code;
+      codeOutput.textContent = `${code.slice(0, 3)} ${code.slice(3)}`;
       activeCounter = counter;
     }
-    countdown.textContent = message("secondsRemaining", String(30 - Math.floor((now % 30_000) / 1000)));
+    const seconds = 30 - Math.floor((now % 30_000) / 1000);
+    countdown.textContent = message("secondsRemaining", String(seconds));
+    timerBadge.textContent = `${seconds}s`;
+    timerBadge.hidden = false;
+    progress.style.width = `${((30 - seconds) / 30) * 100}%`;
+    copyButton.disabled = false;
   } catch {
     clearSecret();
     status.textContent = message("generationError");
@@ -90,7 +100,20 @@ form.addEventListener("submit", async (event) => {
 
 clearButton.addEventListener("click", () => {
   clearSecret();
+  secretInput.value = "";
   status.textContent = message("privacyNotice");
+});
+
+copyButton.addEventListener("click", async () => {
+  if (!secret || activeCounter === null) {
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(codeOutput.textContent.replace(/\s/g, ""));
+    status.textContent = message("copiedNotice");
+  } catch {
+    status.textContent = message("copyError");
+  }
 });
 
 window.addEventListener("pagehide", clearSecret);

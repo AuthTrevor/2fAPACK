@@ -6,16 +6,34 @@
     "message": "Generate local six-digit TOTP codes from a shared secret."
   },
   "tagline": {
-    "message": "Generate a six-digit authenticator code."
+    "message": "Generate 2FA codes instantly."
+  },
+  "topbarLabel": {
+    "message": "Private · Local · TOTP"
+  },
+  "eyebrow": {
+    "message": "Authenticator / TOTP"
   },
   "secretLabel": {
-    "message": "Base32 TOTP secret"
+    "message": "Your shared secret"
+  },
+  "secretHint": {
+    "message": "Paste the Base32 secret from your authenticator setup."
   },
   "generateButton": {
     "message": "Generate code"
   },
   "clearButton": {
     "message": "Clear"
+  },
+  "tokenLabel": {
+    "message": "Authentication token"
+  },
+  "copyCode": {
+    "message": "Copy code"
+  },
+  "resultHint": {
+    "message": "Your six-digit code will appear here."
   },
   "privacyNotice": {
     "message": "Uses the standard 30-second TOTP period and SHA-1. The secret is not saved or sent anywhere."
@@ -36,5 +54,11 @@
   },
   "generationError": {
     "message": "Could not generate a code. Please try again."
+  },
+  "copiedNotice": {
+    "message": "Code copied to clipboard."
+  },
+  "copyError": {
+    "message": "Could not copy the code. Select and copy it manually."
   }
 }
